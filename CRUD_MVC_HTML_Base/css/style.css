@@ -1,0 +1,822 @@
+/* Estilos generales */
+body {
+  font-family: Arial, sans-serif;
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+  background-color: #f4f4f4;
+}
+
+/* Header Top */
+.header-top {
+  background-color: #333;
+  color: white;
+  padding: 10px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan en pantallas pequeñas */
+}
+
+.header-top-left {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-top-left input[type="text"] {
+  padding: 5px 10px;
+  border: none;
+  border-radius: 3px;
+  margin-right: 15px;
+  background-color: #555;
+  color: white;
+  flex-grow: 1; /* Permite que la barra de búsqueda ocupe espacio */
+  min-width: 150px; /* Ancho mínimo para la barra de búsqueda */
+}
+
+.header-top-left span {
+  margin-right: 15px;
+  white-space: nowrap; /* Evita que el texto del teléfono/email se rompa */
+}
+
+.header-top-left span i {
+  margin-right: 5px;
+}
+
+.header-top-right {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+}
+
+.header-top-right span {
+  margin-left: 15px;
+  cursor: pointer;
+  white-space: nowrap;
+}
+
+.header-top-right span i {
+  margin-left: 5px;
+}
+
+/* Header Main */
+.header-main {
+  background-color: white;
+  padding: 15px 20px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  box-shadow: 0 2px 5px rgba(0,0,0,0.1);
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan */
+}
+
+.logo {
+  display: flex;
+  align-items: center;
+}
+
+.logo img {
+  height: 50px; /* Ajusta el tamaño de tu logo */
+  margin-right: 10px;
+}
+
+.logo span {
+  font-size: 1.8em;
+  font-weight: bold;
+  color: #60a100; /* Color de tu marca */
+}
+
+.main-nav ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap; /* Permite que los elementos se envuelvan */
+  justify-content: center; /* Centra los elementos de la navegación */
+}
+
+.main-nav ul li {
+  margin-left: 25px;
+}
+
+.main-nav ul li a {
+  text-decoration: none;
+  color: #333;
+  font-weight: bold;
+  font-size: 1.1em;
+  transition: color 0.3s ease;
+  white-space: nowrap; /* Evita que los enlaces se rompan */
+}
+
+.main-nav ul li a:hover {
+  color: rgb(129, 0, 101); /* Color al pasar el ratón */
+}
+
+/* Título principal de la página de la tienda */
+.page-main-title {
+  text-align: center;
+  margin-top: 40px;
+  margin-bottom: 50px;
+  font-size: 3em;
+  color: #333;
+  text-transform: uppercase;
+  letter-spacing: 2px;
+}
+
+/* Estilos para las secciones de categoría (Hombre, Mujer) */
+.product-category-section {
+  padding: 20px;
+  margin-bottom: 60px;
+  border-top: 1px solid #eee;
+  padding-top: 40px;
+}
+
+.category-title {
+  text-align: center;
+  font-size: 2.5em;
+  color: #60a100;
+  margin-bottom: 30px;
+  position: relative;
+  padding-bottom: 15px;
+}
+
+.category-title::after {
+  content: '';
+  position: absolute;
+  left: 50%;
+  transform: translateX(-50%);
+  bottom: 0;
+  width: 80px;
+  height: 3px;
+  background-color: rgb(129, 0, 101);
+}
+
+/* Estilos para los subtítulos de tipo de calzado (Deportivo, Casual, Elegante) */
+.subsection-title {
+  text-align: center;
+  font-size: 1.8em;
+  color: #555;
+  margin-top: 40px;
+  margin-bottom: 25px;
+  text-decoration: underline;
+  text-decoration-color: #60a100;
+  text-underline-offset: 5px;
+}
+
+/* Contenedor de productos */
+.productos {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); /* Crea columnas que se ajustan automáticamente, con un ancho mínimo de 280px */
+  gap: 30px; /* Espacio entre las tarjetas de producto */
+  padding: 20px;
+  justify-items: center; /* Centra los productos dentro de cada celda de la cuadrícula */
+}
+
+/* Producto individual */
+.producto {
+  border: 1px solid #ccc;
+  border-radius: 10px;
+  /* width: 250px; <-- Esta línea ya no es necesaria con display: grid; */
+  padding: 20px;
+  text-align: center;
+  background-color: #f8f8f8;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.1);
+  transition: transform 0.2s ease-in-out;
+}
+
+.producto:hover {
+  transform: translateY(-5px);
+}
+
+.producto img {
+  width: 100%;
+  height: auto;
+  border-radius: 8px;
+  margin-bottom: 10px;
+}
+
+.producto h3 {
+  margin: 10px 0;
+  font-size: 1.2em;
+  color: #333;
+  min-height: 4em; /* Asegura un alto mínimo para títulos largos */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.producto p {
+  font-size: 1.5em; /* Precio más grande */
+  color: #60a100; /* Color de precio */
+  font-weight: bold;
+  margin-bottom: 15px;
+}
+
+.producto button {
+  margin-top: 10px;
+  padding: 10px 20px;
+  background-color: #60a100;
+  color: white;
+  border: none;
+  border-radius: 5px;
+  cursor: pointer;
+  transition: background-color 0.3s;
+  display: flex; /* Para centrar el icono y texto */
+  align-items: center;
+  justify-content: center;
+  width: 80%; /* Ancho del botón */
+  margin-left: auto;
+  margin-right: auto;
+}
+
+.producto button:hover {
+  background-color: rgb(129, 0, 101);
+}
+
+.producto button i {
+  margin-right: 8px;
+}
+
+/* Footer */
+.footer {
+  background-color: #333;
+  color: white;
+  padding: 20px;
+  text-align: center;
+  margin-top: 50px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  width: 100%; /* Asegura que el footer ocupe todo el ancho */
+  box-sizing: border-box; /* Incluye padding y borde en el ancho total */
+}
+
+.footer-payment-methods {
+  margin-top: 15px;
+  display: flex; /* Para que los logos estén en línea */
+  gap: 15px; /* Espacio entre los logos */
+}
+
+.footer-payment-methods img {
+  height: 30px; /* Ajusta el tamaño de los logos de pago */
+  filter: grayscale(100%) brightness(200%); /* Hace los iconos blancos para que se vean bien en fondo oscuro */
+}
+
+
+/* Estilos para la sección principal de home.php (o cualquier hero) */
+.home-main-content {
+  padding: 50px 20px;
+  text-align: center;
+}
+
+.hero-section {
+  background-image: url('IMG/hero_background.jpg'); /* Opcional: una imagen de fondo */
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 100px 20px;
+  border-radius: 10px;
+  box-shadow: 0 4px 10px rgba(0,0,0,0.2);
+  max-width: 1200px;
+  margin: 20px auto;
+}
+
+.hero-section h1 {
+  font-size: 3.5em;
+  margin-bottom: 20px;
+  text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+}
+
+.hero-section p {
+  font-size: 1.5em;
+  margin-bottom: 30px;
+  text-shadow: 1px 1px 3px rgba(0,0,0,0.5);
+}
+
+.shop-now-button {
+  display: inline-block;
+  background-color: #60a100; /* Tu color de marca */
+  color: white;
+  padding: 15px 30px;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  font-size: 1.2em;
+  transition: background-color 0.3s ease, transform 0.2s ease;
+}
+
+.shop-now-button:hover {
+  background-color: rgb(129, 0, 101); /* Color al pasar el ratón */
+  transform: translateY(-2px);
+}
+
+/* --- ESTILOS ESPECÍFICOS PARA LOGIN.PHP --- */
+
+.main-login-container {
+  display: flex;
+  flex-wrap: wrap; /* Permite que las secciones se envuelvan */
+  max-width: 1000px; /* Ancho máximo del contenedor principal */
+  margin: 50px auto;
+  background-color: white;
+  border-radius: 10px;
+  box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+  overflow: hidden; /* Para que los bordes redondeados se apliquen bien */
+}
+
+.login-info-section {
+  flex: 1; /* Ocupa el espacio disponible */
+  min-width: 300px; /* Ancho mínimo para esta sección */
+  background-color: #60a100; /* Color de fondo de la sección de información */
+  color: white;
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+  align-items: center;
+  text-align: center;
+}
+
+.login-info-section h2 {
+  font-size: 2.5em;
+  margin-bottom: 20px;
+  color: white; /* Asegúrate que el título sea blanco */
+}
+
+.login-info-section p {
+  font-size: 1.1em;
+  line-height: 1.6;
+  margin-bottom: 30px;
+}
+
+.social-icons a {
+  color: white;
+  font-size: 1.8em;
+  margin: 0 10px;
+  transition: transform 0.3s ease;
+}
+
+.social-icons a:hover {
+  transform: scale(1.2);
+}
+
+.contact-info {
+  margin-top: 30px;
+  font-size: 1em;
+}
+
+.contact-info div {
+  margin-bottom: 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.contact-info i {
+  margin-right: 10px;
+  font-size: 1.2em;
+}
+
+.login-form-container {
+  flex: 1; /* Ocupa el espacio disponible */
+  min-width: 300px; /* Ancho mínimo para esta sección */
+  padding: 40px;
+  display: flex;
+  flex-direction: column;
+  justify-content: center;
+}
+
+.login-form-container h2 {
+  font-size: 2.2em;
+  color: #333;
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.login-form-container form {
+  display: flex;
+  flex-direction: column;
+  gap: 15px;
+}
+
+.login-form-container .form-group {
+  margin-bottom: 15px;
+}
+
+.login-form-container label {
+  display: block;
+  font-weight: bold;
+  margin-bottom: 5px;
+  color: #555;
+}
+
+.login-form-container input[type="email"],
+.login-form-container input[type="password"] {
+  width: 100%;
+  padding: 12px;
+  border: 1px solid #ddd;
+  border-radius: 5px;
+  font-size: 1em;
+  box-sizing: border-box; /* Incluye padding en el ancho total */
+}
+
+.login-form-container .options {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  font-size: 0.9em;
+  margin-bottom: 20px;
+}
+
+.login-form-container .options a {
+  color: #60a100;
+  text-decoration: none;
+}
+
+.login-form-container .options a:hover {
+  text-decoration: underline;
+}
+
+.login-form-container button[type="submit"] {
+  background-color: #60a100;
+  color: white;
+  padding: 15px 25px;
+  border: none;
+  border-radius: 5px;
+  font-size: 1.1em;
+  font-weight: bold;
+  cursor: pointer;
+  transition: background-color 0.3s ease;
+}
+
+.login-form-container button[type="submit"]:hover {
+  background-color: rgb(129, 0, 101);
+}
+
+/* --- Responsividad --- */
+@media (max-width: 992px) {
+  .header-main {
+    flex-direction: column;
+    text-align: center;
+  }
+  .main-nav ul {
+    margin-top: 15px;
+    justify-content: center;
+  }
+  .main-nav ul li {
+    margin: 0 10px;
+  }
+}
+
+@media (max-width: 768px) {
+  .header-top {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .header-top-left, .header-top-right {
+    width: 100%;
+    justify-content: center;
+    margin-bottom: 10px;
+  }
+  .header-top-left input[type="text"] {
+    width: 80%;
+    margin-bottom: 10px;
+  }
+  .header-top-left span, .header-top-right span {
+    margin: 5px 10px;
+  }
+
+  .header-main .logo {
+    margin-bottom: 15px;
+  }
+  .main-nav ul {
+    flex-direction: column;
+    align-items: center;
+  }
+  .main-nav ul li {
+    margin: 8px 0;
+  }
+  .page-main-title {
+    font-size: 2.2em;
+    margin-bottom: 40px;
+  }
+  .category-title {
+    font-size: 2em;
+  }
+  .subsection-title {
+    font-size: 1.6em;
+  }
+  .productos {
+    gap: 20px;
+  }
+  .producto {
+    /* Eliminado width: calc(50% - 20px); para que el grid lo maneje */
+    max-width: 300px; /* Limita el tamaño máximo del producto en una columna */
+  }
+
+  /* Home page specific */
+  .hero-section {
+    padding: 70px 15px;
+  }
+  .hero-section h1 {
+    font-size: 2.8em;
+  }
+  .hero-section p {
+    font-size: 1.3em;
+  }
+  .shop-now-button {
+    padding: 12px 25px;
+    font-size: 1.1em;
+  }
+
+  /* Login page specific */
+  .main-login-container {
+    flex-direction: column;
+    margin: 30px auto;
+    max-width: 500px; /* Reduce el ancho en móviles */
+  }
+  .login-info-section, .login-form-container {
+    padding: 30px;
+    min-width: unset; /* Elimina el min-width para adaptarse */
+  }
+  .login-info-section h2 {
+    font-size: 2em;
+  }
+  .login-form-container h2 {
+    font-size: 1.8em;
+  }
+}
+
+@media (max-width: 480px) {
+  .header-top {
+    padding: 10px;
+  }
+  .header-main {
+    padding: 10px;
+  }
+  .logo img {
+    height: 10px;
+  }
+  .logo span {
+    font-size: 1.5em;
+  }
+  .page-main-title {
+    font-size: 1.8em;
+    margin-bottom: 30px;
+  }
+  .category-title {
+    font-size: 1.7em;
+  }
+  .subsection-title {
+    font-size: 1.3em;
+  }
+  .productos {
+    gap: 15px;
+  }
+  .producto {
+    width: 90%; /* 1 columna en móviles, si es necesario forzar */
+    max-width: none; /* Elimina el max-width para ocupar el 90% */
+  }
+
+  /* Home page specific */
+  .hero-section {
+    padding: 50px 10px;
+  }
+  .hero-section h1 {
+    font-size: 2em;
+  }
+  .hero-section p {
+    font-size: 1em;
+  }
+  .shop-now-button {
+    padding: 10px 20px;
+    font-size: 1em;
+  }
+
+  .footer-payment-methods {
+    flex-direction: column; /* Apila los métodos de pago en pantallas pequeñas */
+    gap: 10px;
+  }
+
+  .header {
+  background-image: url('IMG/header-bg.jpg'); /* Ruta de tu imagen */
+  background-size: cover;
+  background-position: center;
+  color: white;
+  padding: 40px 20px;
+  font-size: 32px;
+  font-weight: bold;
+  text-align: center;
+  text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.7); /* Mejora la visibilidad del texto */
+}
+}
+
+/* --- Estilos para el Carrito de Compras (carritocompras.php) --- */
+
+/* Contenedor principal del carrito */
+.cart-container {
+    width: 90%; /* Ajusta el ancho para que ocupe más espacio y no se vea tan apretado */
+    max-width: 1200px; /* Limita el ancho máximo para pantallas grandes */
+    margin: 50px auto;
+    padding: 30px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    background-color: #fff;
+    overflow-x: auto; /* Permite desplazamiento horizontal en pantallas pequeñas si la tabla es muy ancha */
+}
+
+.cart-container h1 {
+    text-align: center;
+    color: #333;
+    margin-bottom: 30px;
+    font-size: 2.2em; /* Haz el título un poco más grande */
+}
+
+/* Tabla del carrito */
+.cart-table {
+    width: 100%;
+    border-collapse: collapse; /* Elimina el espacio entre celdas */
+    margin-bottom: 20px;
+}
+
+.cart-table th,
+.cart-table td {
+    border: 1px solid #eee;
+    padding: 12px 15px; /* Más padding para que el contenido no esté pegado */
+    text-align: left;
+    vertical-align: middle; /* Alinea el contenido verticalmente al centro */
+    font-size: 0.95em; /* Ajusta el tamaño de fuente */
+}
+
+.cart-table th {
+    background-color: #f2f2f2; /* Un gris más claro para el encabezado */
+    font-weight: bold;
+    color: #333;
+    text-transform: uppercase; /* Mayúsculas para los encabezados */
+}
+
+/* Estilo para las imágenes dentro de la tabla */
+.cart-table img {
+    width: 80px;  /* Ancho fijo para las imágenes */
+    height: 80px; /* Alto fijo para las imágenes */
+    object-fit: cover; /* Recorta la imagen para que quepa sin distorsionarse */
+    border-radius: 4px; /* Ligeramente redondeado */
+    border: 1px solid #ddd; /* Borde sutil para las imágenes */
+}
+
+/* Información del producto (imagen + nombre) */
+.cart-item-info {
+    display: flex; /* Usa flexbox para alinear la imagen y el nombre */
+    align-items: center; /* Centra verticalmente */
+    gap: 15px; /* Espacio entre la imagen y el nombre */
+}
+
+.cart-item-name {
+    font-weight: bold;
+    color: #333;
+    font-size: 1.1em;
+}
+
+/* Campo de cantidad */
+.cart-quantity input {
+    width: 70px; /* Un poco más ancho para la cantidad */
+    padding: 8px 10px;
+    border: 1px solid #ccc;
+    border-radius: 4px;
+    text-align: center;
+    -moz-appearance: textfield; /* Oculta las flechas de los números en Firefox */
+}
+.cart-quantity input::-webkit-outer-spin-button,
+.cart-quantity input::-webkit-inner-spin-button {
+    -webkit-appearance: none; /* Oculta las flechas de los números en Chrome/Safari */
+    margin: 0;
+}
+
+
+/* Botones de acción (eliminar) */
+.cart-actions a {
+    background-color: #dc3545; /* Rojo más vibrante */
+    color: white;
+    padding: 8px 12px;
+    border-radius: 5px;
+    text-decoration: none;
+    font-size: 0.9em;
+    transition: background-color 0.3s ease;
+    display: inline-block; /* Para que el padding y margen funcionen bien */
+}
+.cart-actions a:hover {
+    background-color: #c82333; /* Rojo más oscuro al pasar el ratón */
+}
+
+/* Resumen del total */
+.cart-summary {
+    text-align: right;
+    font-size: 1.4em; /* Más grande para el total */
+    font-weight: bold;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 2px solid #eee; /* Línea más gruesa */
+    color: #222;
+}
+
+/* Mensaje de carrito vacío */
+.cart-empty-message {
+    text-align: center;
+    padding: 50px;
+    font-size: 1.4em;
+    color: #777;
+    background-color: #f9f9f9;
+    border-radius: 8px;
+    margin-bottom: 30px;
+}
+
+/* Botones de navegación (continuar comprando, proceder al pago) */
+.cart-buttons {
+    display: flex;
+    justify-content: space-between; /* Espacio entre los botones */
+    margin-top: 30px;
+    flex-wrap: wrap; /* Permite que los botones se envuelvan en pantallas pequeñas */
+    gap: 15px; /* Espacio entre los botones cuando se envuelven */
+}
+
+.cart-buttons a {
+    text-decoration: none;
+    padding: 12px 25px;
+    border-radius: 5px;
+    font-size: 1.1em;
+    transition: background-color 0.3s ease;
+    text-align: center;
+    flex-grow: 1; /* Permite que los botones crezcan para ocupar el espacio */
+    min-width: 200px; /* Ancho mínimo para los botones */
+}
+
+.continue-shopping-button { /* Nombre de clase más específico para el botón de continuar */
+    background-color: #60a100; /* Color verde de tu logo */
+    color: white;
+    border: 1px solid #60a100;
+}
+.continue-shopping-button:hover {
+    background-color: #4CAF50;
+    border-color: #4CAF50;
+}
+
+.checkout-button {
+    background-color: #007bff; /* Azul estándar */
+    color: white;
+    border: 1px solid #007bff;
+}
+.checkout-button:hover {
+    background-color: #0056b3;
+    border-color: #0056b3;
+}
+
+/* Media Queries para pantallas más pequeñas (opcional, pero recomendado) */
+@media (max-width: 768px) {
+    .cart-container {
+        width: 95%;
+        padding: 20px;
+    }
+    .cart-table th,
+    .cart-table td {
+        padding: 8px 10px;
+        font-size: 0.9em;
+    }
+    .cart-item-info {
+        flex-direction: column; /* Apila la imagen y el nombre en pantallas pequeñas */
+        align-items: flex-start;
+        gap: 8px;
+    }
+    .cart-table img {
+        width: 60px;
+        height: 60px;
+    }
+    .cart-quantity input {
+        width: 50px;
+    }
+    .cart-buttons {
+        flex-direction: column; /* Apila los botones */
+        align-items: center;
+    }
+    .cart-buttons a {
+        width: 100%;
+        margin-bottom: 10px; /* Espacio entre botones apilados */
+    }
+}
+
+   .users-form input[type="text"],
+        .users-form input[type="email"],
+        .users-form input[type="password"] {
+            width: 100%; /* Hace que el input ocupe todo el ancho disponible de su contenedor */
+            box-sizing: border-box; /* Crucial para incluir padding y border dentro del 100% de width */
+            padding: 10px; /* Ya estaba, pero es importante que siga ahí */
+            border: 1px solid #ccc; /* Borde suave */
+            border-radius: 5px; /* Esquinas redondeadas */
+            font-size: 1em; /* Tamaño de fuente legible */
+            margin: 0; /* Elimina cualquier margen predeterminado que pueda afectar el ancho */
+}
+
+
+    
